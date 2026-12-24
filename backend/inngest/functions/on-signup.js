@@ -1,5 +1,5 @@
-import { inngest } from "../client.js";
-import User from "../../models/user.js";
+import { inngest } from "../invoke.js";
+import User from "../../models/user.model.js";
 import { NonRetriableError } from "inngest";
 import { sendMail } from "../../utils/mailer.js";
 
@@ -17,7 +17,7 @@ export const onUserSignup = inngest.createFunction(
         return userObject;
       });
 
-      await setp.run("send-welcome-email", async () => {
+      await step.run("send-welcome-email", async () => {
         const subject = `Welcome to the app`;
         const message = `Hi,
             \n\n
@@ -26,10 +26,10 @@ export const onUserSignup = inngest.createFunction(
         await sendMail(user.email, subject, message);
       });
 
-      return { success: true };
     } catch (error) {
       console.error("❌ Error running step", error.message);
-      return { success: false };
+      throw error;
     }
+    return { success: true };
   }
 );

@@ -1,6 +1,6 @@
-import { inngest } from "../client.js";
-import Ticket from "../../models/ticket.js";
-import User from "../../models/user.js";
+import { inngest } from "../invoke.js";
+import Ticket from "../../models/ticket.model.js";
+import User from "../../models/user.model.js";
 import { NonRetriableError } from "inngest";
 import { sendMail } from "../../utils/mailer.js";
 import analyzeTicket from "../../utils/ai.js";
@@ -15,7 +15,7 @@ export const onTicketCreated = inngest.createFunction(
       //fetch ticket from DB
       const ticket = await step.run("fetch-ticket", async () => {
         const ticketObject = await Ticket.findById(ticketId);
-        if (!ticket) {
+        if (!ticketObject) {
           throw new NonRetriableError("Ticket not found");
         }
         return ticketObject;
@@ -25,34 +25,43 @@ export const onTicketCreated = inngest.createFunction(
         await Ticket.findByIdAndUpdate(ticket._id, { status: "TODO" });
       });
 
-      const aiResponse = await analyzeTicket(ticket);
+      const aiResponse = await step.run("analyze-ticket", () =>
+        analyzeTicket(ticket)
+      );
 
       const relatedskills = await step.run("ai-processing", async () => {
         let skills = [];
         if (aiResponse) {
+          skills = Array.isArray(aiResponse.relatedSkills)
+            ? aiResponse.relatedSkills.filter(
+                (skill) => typeof skill === "string"
+              )
+            : [];
           await Ticket.findByIdAndUpdate(ticket._id, {
             priority: !["low", "medium", "high"].includes(aiResponse.priority)
               ? "medium"
               : aiResponse.priority,
             helpfulNotes: aiResponse.helpfulNotes,
             status: "IN_PROGRESS",
-            relatedSkills: aiResponse.relatedSkills,
+            relatedSkills: skills,
           });
-          skills = aiResponse.relatedSkills;
         }
         return skills;
       });
 
       const moderator = await step.run("assign-moderator", async () => {
-        let user = await User.findOne({
-          role: "moderator",
-          skills: {
-            $elemMatch: {
-              $regex: relatedskills.join("|"),
-              $options: "i",
+        let user = null;
+        if (relatedskills.length) {
+          user = await User.findOne({
+            role: "moderator",
+            skills: {
+              $elemMatch: {
+                $regex: relatedskills.join("|"),
+                $options: "i",
+              },
             },
-          },
-        });
+          });
+        }
         if (!user) {
           user = await User.findOne({
             role: "admin",
@@ -64,9 +73,12 @@ export const onTicketCreated = inngest.createFunction(
         return user;
       });
 
-      await setp.run("send-email-notification", async () => {
+      await step.run("send-email-notification", async () => {
         if (moderator) {
           const finalTicket = await Ticket.findById(ticket._id);
+          if (!finalTicket) {
+            throw new NonRetriableError("Ticket no longer exists");
+          }
           await sendMail(
             moderator.email,
             "Ticket Assigned",
@@ -75,10 +87,10 @@ export const onTicketCreated = inngest.createFunction(
         }
       });
 
-      return { success: true };
     } catch (err) {
       console.error("❌ Error running the step", err.message);
-      return { success: false };
+      throw err;
     }
+    return { success: true };
   }
 );

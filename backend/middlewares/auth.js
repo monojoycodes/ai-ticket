@@ -1,9 +1,9 @@
 import jwt from "jsonwebtoken";
 
 export const authenticate = (req, res, next) => {
-  const token = req.headers.authorization?.spilt(" ")[1];
+  const [scheme, token] = req.headers.authorization?.split(" ") ?? [];
 
-  if (!token) {
+  if (scheme !== "Bearer" || !token) {
     return res.status(401).json({ error: "Access Denied. No token found." });
   }
 
