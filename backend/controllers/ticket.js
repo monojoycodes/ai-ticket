@@ -1,6 +1,8 @@
 import { inngest } from "../inngest/invoke.js";
 import Ticket from "../models/ticket.model.js";
 
+const canReadAll = (user) => ["moderator", "admin"].includes(user.role);
+
 export const createTicket = async (req, res) => {
   try {
     const { title, description } = req.body;
@@ -38,7 +40,7 @@ export const getTickets = async (req, res) => {
   try {
     const user = req.user;
     let tickets = [];
-    if (user.role !== "user") {
+    if (canReadAll(user)) {
       tickets = await Ticket.find({})
         .populate("assignedTo", ["email", "_id"])
         .sort({ createdAt: -1 });
@@ -59,7 +61,7 @@ export const getTicket = async (req, res) => {
     const user = req.user;
     let ticket;
 
-    if (user.role !== "user") {
+    if (canReadAll(user)) {
       ticket = await Ticket.findById(req.params.id).populate("assignedTo", [
         "email",
         "_id",

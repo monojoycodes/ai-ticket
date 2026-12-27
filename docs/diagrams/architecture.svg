@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 724" width="1200" height="724" font-family="Arial, sans-serif" role="img"><title>One Express service handles requests and jobs</title><desc>Inngest orchestrates the work. Both event handlers run through the same Express app as the REST API.</desc>
+<rect x="0" y="0" width="1200" height="724" rx="0" fill="#FAFCFE" stroke="none"/>
+<rect x="0" y="0" width="1200" height="108" rx="0" fill="#142C43" stroke="none"/>
+<text x="38" y="36" text-anchor="start" font-size="16" fill="#82E4CE" font-weight="700">AI TICKET    /    01    /    HIGH-LEVEL DESIGN</text>
+<text x="38" y="80" text-anchor="start" font-size="32" fill="white" font-weight="700">One Express service handles requests and jobs</text>
+<text x="38" y="147" text-anchor="start" font-size="20" fill="#304B61" font-weight="400">Inngest orchestrates the work. Both event handlers run through the same Express app as the REST API.</text>
+<rect x="350" y="181" width="500" height="396" rx="18" fill="white" stroke="#B7C8D6"/>
+<text x="600" y="215" text-anchor="middle" font-size="16" fill="#142C43" font-weight="700">NODE.JS   /   EXPRESS 5</text>
+<rect x="38" y="242" width="224" height="84" rx="12" fill="#EDF2F6" stroke="#142C43"/>
+<text x="150.0" y="279.0" text-anchor="middle" font-size="20" fill="#142C43" font-weight="700">API client</text>
+<text x="150.0" y="305.0" text-anchor="middle" font-size="17" fill="#304B61" font-weight="400">User or staff</text>
+<rect x="390" y="242" width="420" height="84" rx="12" fill="#EAF1FF" stroke="#255AB1"/>
+<text x="600.0" y="279.0" text-anchor="middle" font-size="20" fill="#255AB1" font-weight="700">REST controllers</text>
+<text x="600.0" y="305.0" text-anchor="middle" font-size="17" fill="#304B61" font-weight="400">/api/auth   •   /api/tickets</text>
+<rect x="938" y="242" width="224" height="84" rx="12" fill="#E1F6F0" stroke="#007467"/>
+<text x="1050.0" y="279.0" text-anchor="middle" font-size="20" fill="#007467" font-weight="700">MongoDB</text>
+<text x="1050.0" y="305.0" text-anchor="middle" font-size="17" fill="#304B61" font-weight="400">Users and tickets</text>
+<rect x="38" y="458" width="224" height="84" rx="12" fill="#F4ECFB" stroke="#79469E"/>
+<text x="150.0" y="495.0" text-anchor="middle" font-size="20" fill="#79469E" font-weight="700">Inngest</text>
+<text x="150.0" y="521.0" text-anchor="middle" font-size="17" fill="#304B61" font-weight="400">Event orchestration</text>
+<rect x="390" y="458" width="420" height="84" rx="12" fill="#F4ECFB" stroke="#79469E"/>
+<text x="600.0" y="495.0" text-anchor="middle" font-size="20" fill="#79469E" font-weight="700">/api/inngest</text>
+<text x="600.0" y="521.0" text-anchor="middle" font-size="17" fill="#304B61" font-weight="400">onUserSignup   •   onTicketCreated</text>
+<rect x="938" y="408" width="224" height="84" rx="12" fill="#FFF0DF" stroke="#A44917"/>
+<text x="1050.0" y="445.0" text-anchor="middle" font-size="20" fill="#A44917" font-weight="700">Gemini</text>
+<text x="1050.0" y="471.0" text-anchor="middle" font-size="17" fill="#304B61" font-weight="400">Agent Kit triage</text>
+<rect x="938" y="532" width="224" height="84" rx="12" fill="#FFF0DF" stroke="#A44917"/>
+<text x="1050.0" y="569.0" text-anchor="middle" font-size="20" fill="#A44917" font-weight="700">Mailtrap SMTP</text>
+<text x="1050.0" y="595.0" text-anchor="middle" font-size="17" fill="#304B61" font-weight="400">Nodemailer</text>
+<path d="M262 284 L390 284" fill="none" stroke="#304B61" stroke-width="2.2" stroke-dasharray="none"/>
+<path d="M390 284 l-11 -5 l0 10 Z" fill="#304B61"/>
+<text x="326" y="271" text-anchor="middle" font-size="16" fill="#304B61" font-weight="400">HTTP</text>
+<path d="M810 284 L938 284" fill="none" stroke="#304B61" stroke-width="2.2" stroke-dasharray="none"/>
+<path d="M938 284 l-11 -5 l0 10 Z" fill="#304B61"/>
+<text x="874" y="271" text-anchor="middle" font-size="16" fill="#304B61" font-weight="400">Mongoose</text>
+<path d="M490 326 L490 389 L150 389 L150 458" fill="none" stroke="#79469E" stroke-width="2.2" stroke-dasharray="7 6"/>
+<path d="M150 458 l5 -11 l-10 0 Z" fill="#79469E"/>
+<text x="320" y="377" text-anchor="middle" font-size="17" fill="#79469E" font-weight="700">user/signup  •  ticket/created</text>
+<path d="M262 500 L390 500" fill="none" stroke="#79469E" stroke-width="2.2" stroke-dasharray="7 6"/>
+<path d="M390 500 l-11 -5 l0 10 Z" fill="#79469E"/>
+<text x="326" y="487" text-anchor="middle" font-size="16" fill="#79469E" font-weight="400">Invoke</text>
+<path d="M715 458 L715 364 L1050 364 L1050 326" fill="none" stroke="#007467" stroke-width="2.2" stroke-dasharray="none"/>
+<path d="M1050 326 l-5 11 l10 0 Z" fill="#007467"/>
+<text x="870" y="353" text-anchor="middle" font-size="16" fill="#007467" font-weight="400">Read / write</text>
+<path d="M810 486 L880 486 L880 450 L938 450" fill="none" stroke="#A44917" stroke-width="2.2" stroke-dasharray="none"/>
+<path d="M938 450 l-11 -5 l0 10 Z" fill="#A44917"/>
+<path d="M810 518 L880 518 L880 574 L938 574" fill="none" stroke="#A44917" stroke-width="2.2" stroke-dasharray="none"/>
+<path d="M938 574 l-11 -5 l0 10 Z" fill="#A44917"/>
+<rect x="38" y="644" width="1124" height="52" rx="8" fill="#EDF2F6" stroke="none"/>
+<text x="600" y="677" text-anchor="middle" font-size="18" fill="#142C43" font-weight="700">Startup   /   Express starts listening only after MongoDB connects. The default port is 3000.</text>
+</svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1000" width="1200" height="1000" font-family="Arial, sans-serif" role="img"><title>How a ticket reaches an assignee</title><desc>The six Inngest steps below run for ticket/created. Analysis and assignment change different fields.</desc>
+<rect x="0" y="0" width="1200" height="1000" rx="0" fill="#FAFCFE" stroke="none"/>
+<rect x="0" y="0" width="1200" height="108" rx="0" fill="#142C43" stroke="none"/>
+<text x="38" y="36" text-anchor="start" font-size="16" fill="#82E4CE" font-weight="700">AI TICKET    /    03    /    PIPELINE</text>
+<text x="38" y="80" text-anchor="start" font-size="32" fill="white" font-weight="700">How a ticket reaches an assignee</text>
+<text x="38" y="147" text-anchor="start" font-size="20" fill="#304B61" font-weight="400">The six Inngest steps below run for ticket/created. Analysis and assignment change different fields.</text>
+<rect x="38" y="184" width="324" height="84" rx="12" fill="#F4ECFB" stroke="#79469E"/>
+<text x="200.0" y="221.0" text-anchor="middle" font-size="20" fill="#79469E" font-weight="700">1   fetch-ticket</text>
+<text x="200.0" y="247.0" text-anchor="middle" font-size="17" fill="#304B61" font-weight="400">Read by ticketId</text>
+<rect x="438" y="184" width="324" height="84" rx="12" fill="#F4ECFB" stroke="#79469E"/>
+<text x="600.0" y="221.0" text-anchor="middle" font-size="20" fill="#79469E" font-weight="700">2   update-ticket-status</text>
+<text x="600.0" y="247.0" text-anchor="middle" font-size="17" fill="#304B61" font-weight="400">Write TODO again</text>
+<rect x="838" y="184" width="324" height="84" rx="12" fill="#F4ECFB" stroke="#79469E"/>
+<text x="1000.0" y="221.0" text-anchor="middle" font-size="20" fill="#79469E" font-weight="700">3   AI Ticket Triage Assistant</text>
+<text x="1000.0" y="247.0" text-anchor="middle" font-size="17" fill="#304B61" font-weight="400">Send title and description</text>
+<path d="M362 226 L438 226" fill="none" stroke="#304B61" stroke-width="2.2" stroke-dasharray="none"/>
+<path d="M438 226 l-11 -5 l0 10 Z" fill="#304B61"/>
+<path d="M762 226 L838 226" fill="none" stroke="#304B61" stroke-width="2.2" stroke-dasharray="none"/>
+<path d="M838 226 l-11 -5 l0 10 Z" fill="#304B61"/>
+<path d="M1000 268 L1000 318" fill="none" stroke="#304B61" stroke-width="2.2" stroke-dasharray="none"/>
+<path d="M1000 318 l5 -11 l-10 0 Z" fill="#304B61"/>
+<rect x="838" y="318" width="324" height="84" rx="12" fill="#EAF1FF" stroke="#255AB1"/>
+<text x="1000.0" y="355.0" text-anchor="middle" font-size="20" fill="#255AB1" font-weight="700">4   Validate AI response</text>
+<text x="1000.0" y="381.0" text-anchor="middle" font-size="17" fill="#304B61" font-weight="400">Valid JSON with helpful notes?</text>
+<rect x="38" y="318" width="600" height="84" rx="12" fill="#E1F6F0" stroke="#007467"/>
+<text x="338.0" y="355.0" text-anchor="middle" font-size="20" fill="#007467" font-weight="700">Save analysis and set IN_PROGRESS</text>
+<text x="338.0" y="381.0" text-anchor="middle" font-size="17" fill="#304B61" font-weight="400">Priority, helpful notes and string skills</text>
+<path d="M838 360 L638 360" fill="none" stroke="#007467" stroke-width="2.2" stroke-dasharray="none"/>
+<path d="M638 360 l11 5 l0 -10 Z" fill="#007467"/>
+<text x="738" y="347" text-anchor="middle" font-size="17" fill="#007467" font-weight="700">Yes</text>
+<path d="M1000 402 L1000 461" fill="none" stroke="#A44917" stroke-width="2.2" stroke-dasharray="none"/>
+<path d="M991 461 h18 v4 h-18 Z" fill="#A44917"/>
+<text x="989" y="448" text-anchor="end" font-size="17" fill="#A44917" font-weight="700">No • keep TODO</text>
+<text x="989" y="472" text-anchor="end" font-size="17" fill="#A44917" font-weight="400">Stop before assignment</text>
+<path d="M338 402 L338 523" fill="none" stroke="#007467" stroke-width="2.2" stroke-dasharray="none"/>
+<path d="M338 523 l5 -11 l-10 0 Z" fill="#007467"/>
+<rect x="38" y="523" width="1124" height="84" rx="12" fill="#EAF1FF" stroke="#255AB1"/>
+<text x="600.0" y="560.0" text-anchor="middle" font-size="20" fill="#255AB1" font-weight="700">5   assign-moderator</text>
+<text x="600.0" y="586.0" text-anchor="middle" font-size="17" fill="#304B61" font-weight="400">With skills, look for one matching moderator. Without skills or a match, look for one admin.</text>
+<path d="M200 607 L200 667" fill="none" stroke="#007467" stroke-width="2.2" stroke-dasharray="none"/>
+<path d="M200 667 l5 -11 l-10 0 Z" fill="#007467"/>
+<rect x="38" y="667" width="324" height="84" rx="12" fill="#E1F6F0" stroke="#007467"/>
+<text x="200.0" y="704.0" text-anchor="middle" font-size="20" fill="#007467" font-weight="700">Moderator found</text>
+<text x="200.0" y="730.0" text-anchor="middle" font-size="17" fill="#304B61" font-weight="400">Save moderator ID</text>
+<path d="M200 751 L200 811" fill="none" stroke="#007467" stroke-width="2.2" stroke-dasharray="none"/>
+<path d="M200 811 l5 -11 l-10 0 Z" fill="#007467"/>
+<path d="M600 607 L600 667" fill="none" stroke="#007467" stroke-width="2.2" stroke-dasharray="none"/>
+<path d="M600 667 l5 -11 l-10 0 Z" fill="#007467"/>
+<rect x="438" y="667" width="324" height="84" rx="12" fill="#E1F6F0" stroke="#007467"/>
+<text x="600.0" y="704.0" text-anchor="middle" font-size="20" fill="#007467" font-weight="700">Admin found</text>
+<text x="600.0" y="730.0" text-anchor="middle" font-size="17" fill="#304B61" font-weight="400">Save admin ID</text>
+<path d="M600 751 L600 811" fill="none" stroke="#007467" stroke-width="2.2" stroke-dasharray="none"/>
+<path d="M600 811 l5 -11 l-10 0 Z" fill="#007467"/>
+<path d="M1000 607 L1000 667" fill="none" stroke="#A44917" stroke-width="2.2" stroke-dasharray="none"/>
+<path d="M1000 667 l5 -11 l-10 0 Z" fill="#A44917"/>
+<rect x="838" y="667" width="324" height="84" rx="12" fill="#FFF0DF" stroke="#A44917"/>
+<text x="1000.0" y="704.0" text-anchor="middle" font-size="20" fill="#A44917" font-weight="700">Neither found</text>
+<text x="1000.0" y="730.0" text-anchor="middle" font-size="17" fill="#304B61" font-weight="400">Save assignedTo = null</text>
+<path d="M1000 751 L1000 811" fill="none" stroke="#A44917" stroke-width="2.2" stroke-dasharray="none"/>
+<path d="M1000 811 l5 -11 l-10 0 Z" fill="#A44917"/>
+<rect x="38" y="811" width="724" height="84" rx="12" fill="#F4ECFB" stroke="#79469E"/>
+<text x="400.0" y="848.0" text-anchor="middle" font-size="20" fill="#79469E" font-weight="700">6   send-email-notification</text>
+<text x="400.0" y="874.0" text-anchor="middle" font-size="17" fill="#304B61" font-weight="400">Reload the ticket and email its title to the assignee.</text>
+<rect x="838" y="811" width="324" height="84" rx="12" fill="#EDF2F6" stroke="#142C43"/>
+<text x="1000.0" y="848.0" text-anchor="middle" font-size="20" fill="#142C43" font-weight="700">6   Skip email</text>
+<text x="1000.0" y="874.0" text-anchor="middle" font-size="17" fill="#304B61" font-weight="400">Finish successfully</text>
+<rect x="38" y="923" width="1124" height="52" rx="8" fill="#FFF0DF" stroke="none"/>
+<text x="600" y="956" text-anchor="middle" font-size="18" fill="#A44917" font-weight="700">Model errors, malformed JSON or missing notes interrupt triage before the ai-processing write.</text>
+</svg>

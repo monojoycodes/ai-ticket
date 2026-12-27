@@ -3,7 +3,7 @@ import { createAgent, gemini } from "@inngest/agent-kit";
 const analyzeTicket = async (ticket) => {
   const supportAgent = createAgent({
     model: gemini({
-      model: "gemini-1.5-flash-8b",
+      model: process.env.GEMINI_MODEL || "gemini-3.5-flash-lite",
       apiKey: process.env.GEMINI_API_KEY,
     }),
     name: "AI Ticket Triage Assistant",
@@ -49,16 +49,14 @@ Ticket information:
 - Title: ${ticket.title}
 - Description: ${ticket.description}`);
 
-  const raw = response.output[0].context;
-
-  try {
-    const match = raw.match(/```json\s*([\s\S]*?)\s*```/i);
-    const jsonString = match ? match[1] : raw.trim();
-    return JSON.parse(jsonString);
-  } catch (e) {
-    console.log("Failed to parse JSON from AI response" + e.message);
-    return null; // watch out for this
+  const raw = response.output.find((item) => item.type === "text")?.content;
+  if (typeof raw !== "string") throw new Error("Gemini returned no triage text");
+  const match = raw.match(/```json\s*([\s\S]*?)\s*```/i);
+  const result = JSON.parse(match ? match[1] : raw.trim());
+  if (!result || typeof result.helpfulNotes !== "string" || !result.helpfulNotes.trim()) {
+    throw new Error("Missing helpful notes in Gemini triage");
   }
+  return result;
 };
 
 export default analyzeTicket;

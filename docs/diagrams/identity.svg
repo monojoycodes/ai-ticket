@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 805" width="1200" height="805" font-family="Arial, sans-serif" role="img">
+  <title>How requests acquire and use a role</title>
+  <desc>Signup and login sign the same two claims, _id and role. Protected routes read them from a verified Bearer token.</desc>
+  <rect x="0" y="0" width="1200" height="805" rx="0" fill="#FAFCFE" stroke="none" />
+  <rect x="0" y="0" width="1200" height="108" rx="0" fill="#142C43" stroke="none" />
+  <text x="38" y="36" text-anchor="start" font-size="16" fill="#82E4CE" font-weight="700">AI TICKET    /    01    /    HIGH-LEVEL DESIGN</text>
+  <text x="38" y="80" text-anchor="start" font-size="32" fill="white" font-weight="700">AI TICKET    /    05    /    IDENTITY</text>
+  <text x="38" y="147" text-anchor="start" font-size="20" fill="#304B61" font-weight="400">How requests acquire and use a role</text>
+  <rect x="350" y="181" width="500" height="396" rx="18" fill="white" stroke="#B7C8D6">Signup and login sign the same two claims, _id and role. Protected routes read them from a verified Bearer token.</rect>
+  <rect x="38" y="184" width="324" height="84" rx="10" fill="#EAF1FF" stroke="#255AB1" />
+  <text x="200" y="220" text-anchor="middle" font-size="20" font-weight="700" fill="#255AB1">Signup</text>
+  <text x="200" y="248" text-anchor="middle" font-size="17" font-weight="400" fill="#142C43">Email, password, skills</text>
+  <rect x="438" y="184" width="324" height="84" rx="10" fill="#EAF1FF" stroke="#255AB1" />
+  <text x="600" y="220" text-anchor="middle" font-size="20" font-weight="700" fill="#255AB1">Create user</text>
+  <text x="600" y="248" text-anchor="middle" font-size="17" font-weight="400" fill="#142C43">bcrypt hash • cost 10</text>
+  <path d="M362 226 H438" fill="none" stroke="#142C43" stroke-width="2" />
+  <path d="M0 0 L-11 5 L-11 -5 Z" transform="translate(438 226) rotate(0)" fill="#142C43" />
+  <rect x="838" y="184" width="324" height="84" rx="10" fill="#EAF1FF" stroke="#255AB1" />
+  <text x="1000" y="220" text-anchor="middle" font-size="20" font-weight="700" fill="#255AB1">Publish user/signup</text>
+  <text x="1000" y="248" text-anchor="middle" font-size="17" font-weight="400" fill="#142C43">Wait for event send</text>
+  <path d="M762 226 H838" fill="none" stroke="#142C43" stroke-width="2" />
+  <path d="M0 0 L-11 5 L-11 -5 Z" transform="translate(838 226) rotate(0)" fill="#142C43" />
+  <rect x="38" y="405" width="324" height="84" rx="10" fill="#EAF1FF" stroke="#255AB1" />
+  <text x="200" y="441" text-anchor="middle" font-size="20" font-weight="700" fill="#255AB1">Login</text>
+  <text x="200" y="469" text-anchor="middle" font-size="17" font-weight="400" fill="#142C43">Email and password</text>
+  <rect x="438" y="405" width="324" height="84" rx="10" fill="#EAF1FF" stroke="#255AB1" />
+  <text x="600" y="441" text-anchor="middle" font-size="20" font-weight="700" fill="#255AB1">Find user by email</text>
+  <text x="600" y="469" text-anchor="middle" font-size="17" font-weight="400" fill="#142C43">Compare bcrypt hash</text>
+  <path d="M362 447 H438" fill="none" stroke="#142C43" stroke-width="2" />
+  <path d="M0 0 L-11 5 L-11 -5 Z" transform="translate(438 447) rotate(0)" fill="#142C43" />
+  <rect x="838" y="405" width="324" height="84" rx="10" fill="#EAF1FF" stroke="#255AB1" />
+  <text x="1000" y="441" text-anchor="middle" font-size="20" font-weight="700" fill="#255AB1">Issue JWT</text>
+  <text x="1000" y="469" text-anchor="middle" font-size="17" font-weight="400" fill="#142C43">Return user without password</text>
+  <path d="M762 447 H838" fill="none" stroke="#142C43" stroke-width="2" />
+  <path d="M0 0 L-11 5 L-11 -5 Z" transform="translate(838 447) rotate(0)" fill="#142C43" />
+  <rect x="38" y="574" width="324" height="84" rx="10" fill="#E1F6F0" stroke="#007467" />
+  <text x="200" y="610" text-anchor="middle" font-size="20" font-weight="700" fill="#007467">Protected request</text>
+  <text x="200" y="638" text-anchor="middle" font-size="17" font-weight="400" fill="#142C43">Authorization header</text>
+  <rect x="438" y="574" width="324" height="84" rx="10" fill="#E1F6F0" stroke="#007467" />
+  <text x="600" y="610" text-anchor="middle" font-size="20" font-weight="700" fill="#007467">authenticate</text>
+  <text x="600" y="638" text-anchor="middle" font-size="17" font-weight="400" fill="#142C43">Verify JWT → load user role</text>
+  <path d="M362 616 H438" fill="none" stroke="#142C43" stroke-width="2" />
+  <path d="M0 0 L-11 5 L-11 -5 Z" transform="translate(438 616) rotate(0)" fill="#142C43" />
+  <rect x="838" y="574" width="324" height="84" rx="10" fill="#E1F6F0" stroke="#007467" />
+  <text x="1000" y="610" text-anchor="middle" font-size="20" font-weight="700" fill="#007467">Controller</text>
+  <text x="1000" y="638" text-anchor="middle" font-size="17" font-weight="400" fill="#142C43">Apply role or owner checks</text>
+  <path d="M762 616 H838" fill="none" stroke="#142C43" stroke-width="2" />
+  <path d="M0 0 L-11 5 L-11 -5 Z" transform="translate(838 616) rotate(0)" fill="#142C43" />
+  <path d="M1000 268 V405" fill="none" stroke="#142C43" stroke-width="2" />
+  <path d="M0 0 L-11 5 L-11 -5 Z" transform="translate(1000 405) rotate(90)" fill="#142C43" />
+  <path d="M838 251 H794 V334 H762" fill="none" stroke="#79469E" stroke-width="2" />
+  <path d="M0 0 L-11 5 L-11 -5 Z" transform="translate(762 334) rotate(180)" fill="#79469E" />
+  <rect x="438" y="292" width="324" height="84" rx="10" fill="#F4ECFB" stroke="#79469E" />
+  <text x="600" y="328" text-anchor="middle" font-size="20" font-weight="700" fill="#79469E">onUserSignup</text>
+  <text x="600" y="356" text-anchor="middle" font-size="17" font-weight="400" fill="#142C43">Look up user by email</text>
+  <path d="M438 334 H362" fill="none" stroke="#79469E" stroke-width="2" />
+  <path d="M0 0 L-11 5 L-11 -5 Z" transform="translate(362 334) rotate(180)" fill="#79469E" />
+  <rect x="38" y="292" width="324" height="84" rx="10" fill="#F4ECFB" stroke="#79469E" />
+  <text x="200" y="328" text-anchor="middle" font-size="20" font-weight="700" fill="#79469E">Welcome email</text>
+  <text x="200" y="356" text-anchor="middle" font-size="17" font-weight="400" fill="#142C43">Nodemailer → Mailtrap</text>
+  <path d="M1000 489 V532 H200 V574" fill="none" stroke="#007467" stroke-width="2" />
+  <path d="M0 0 L-11 5 L-11 -5 Z" transform="translate(200 574) rotate(90)" fill="#007467" />
+  <text x="600" y="521" text-anchor="middle" font-size="17" font-weight="700" fill="#007467">Client sends token on later requests</text>
+  <rect x="38" y="710" width="1124" height="54" rx="10" fill="#FFF0DF" stroke="#A44917" />
+  <text x="600" y="744" text-anchor="middle" font-size="18" font-weight="400" fill="#A44917">Logout verifies the supplied token without revoking it. The API checks the current database role on each request.</text>
+</svg>

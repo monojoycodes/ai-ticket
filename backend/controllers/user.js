@@ -69,17 +69,23 @@ export const logout = async (req, res) => {
 };
 
 export const updateUser = async (req, res) => {
-  const { skills = [], role, email } = req.body;
   try {
     if (req.user?.role !== "admin") {
       return res.status(403).json({ error: "Forbidden" });
+    }
+    const { skills = [], role, email } = req.body ?? {};
+    if (typeof email !== "string" || !email.trim() ||
+        (role !== undefined && !User.schema.path("role").enumValues.includes(role)) ||
+        !Array.isArray(skills) || skills.some(skill => typeof skill !== "string")) {
+      return res.status(400).json({ error: "Invalid email, role or skills" });
     }
     const user = await User.findOne({ email });
     if (!user) return res.status(404).json({ error: "User not found" });
 
     await User.updateOne(
       { email },
-      { skills: skills.length ? skills : user.skills, role }
+      { skills: skills.length ? skills : user.skills, role },
+      { runValidators: true }
     );
     return res.json({ message: "User updated successfully" });
   } catch (error) {

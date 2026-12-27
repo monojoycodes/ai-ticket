@@ -1,2 +1,7 @@
 .env
 backend/node_modules/
+
+# Local Postman workspaces can contain credentials. Share the sanitized ZIP.
+/.postman/
+/postman/
+/docs/AI Ticket - Manual API tests/

@@ -25,9 +25,8 @@ export const onTicketCreated = inngest.createFunction(
         await Ticket.findByIdAndUpdate(ticket._id, { status: "TODO" });
       });
 
-      const aiResponse = await step.run("analyze-ticket", () =>
-        analyzeTicket(ticket)
-      );
+      // Agent Kit schedules its own step.ai.infer. Inngest steps cannot nest.
+      const aiResponse = await analyzeTicket(ticket);
 
       const relatedskills = await step.run("ai-processing", async () => {
         let skills = [];

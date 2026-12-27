@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 817" width="1200" height="817" font-family="Arial, sans-serif" role="img"><title>What a successful ticket request guarantees</title><desc>The HTTP response confirms a saved ticket and a successful event send. The worker can run independently.</desc>
+<rect x="0" y="0" width="1200" height="817" rx="0" fill="#FAFCFE" stroke="none"/>
+<rect x="0" y="0" width="1200" height="108" rx="0" fill="#142C43" stroke="none"/>
+<text x="38" y="36" text-anchor="start" font-size="16" fill="#82E4CE" font-weight="700">AI TICKET    /    02    /    SEQUENCE</text>
+<text x="38" y="80" text-anchor="start" font-size="32" fill="white" font-weight="700">What a successful ticket request guarantees</text>
+<text x="38" y="147" text-anchor="start" font-size="20" fill="#304B61" font-weight="400">The HTTP response confirms a saved ticket and a successful event send. The worker can run independently.</text>
+<rect x="37" y="180" width="186" height="48" rx="12" fill="#EDF2F6" stroke="none"/>
+<text x="130" y="211" text-anchor="middle" font-size="19" fill="#142C43" font-weight="700">API client</text>
+<path d="M130 228 L130 717" fill="none" stroke="#B6C8D8" stroke-width="2.2" stroke-dasharray="7 6"/>
+<rect x="272" y="180" width="186" height="48" rx="12" fill="#EAF1FF" stroke="none"/>
+<text x="365" y="211" text-anchor="middle" font-size="19" fill="#255AB1" font-weight="700">Express</text>
+<path d="M365 228 L365 717" fill="none" stroke="#B6C8D8" stroke-width="2.2" stroke-dasharray="7 6"/>
+<rect x="507" y="180" width="186" height="48" rx="12" fill="#E1F6F0" stroke="none"/>
+<text x="600" y="211" text-anchor="middle" font-size="19" fill="#007467" font-weight="700">MongoDB</text>
+<path d="M600 228 L600 717" fill="none" stroke="#B6C8D8" stroke-width="2.2" stroke-dasharray="7 6"/>
+<rect x="742" y="180" width="186" height="48" rx="12" fill="#F4ECFB" stroke="none"/>
+<text x="835" y="211" text-anchor="middle" font-size="19" fill="#79469E" font-weight="700">Inngest</text>
+<path d="M835 228 L835 717" fill="none" stroke="#B6C8D8" stroke-width="2.2" stroke-dasharray="7 6"/>
+<rect x="977" y="180" width="186" height="48" rx="12" fill="#F4ECFB" stroke="none"/>
+<text x="1070" y="211" text-anchor="middle" font-size="19" fill="#79469E" font-weight="700">Ticket handler</text>
+<path d="M1070 228 L1070 717" fill="none" stroke="#B6C8D8" stroke-width="2.2" stroke-dasharray="7 6"/>
+<path d="M130 277 L365 277" fill="none" stroke="#255AB1" stroke-width="2.2" stroke-dasharray="none"/>
+<path d="M365 277 l-11 -5 l0 10 Z" fill="#255AB1"/>
+<text x="247.5" y="267" text-anchor="middle" font-size="18" fill="#255AB1" font-weight="700">POST /api/tickets</text>
+<path d="M365 337 L600 337" fill="none" stroke="#007467" stroke-width="2.2" stroke-dasharray="none"/>
+<path d="M600 337 l-11 -5 l0 10 Z" fill="#007467"/>
+<text x="482.5" y="327" text-anchor="middle" font-size="18" fill="#007467" font-weight="700">Insert TODO ticket</text>
+<path d="M600 397 L365 397" fill="none" stroke="#007467" stroke-width="2.2" stroke-dasharray="7 6"/>
+<path d="M365 397 l11 5 l0 -10 Z" fill="#007467"/>
+<text x="482.5" y="387" text-anchor="middle" font-size="18" fill="#007467" font-weight="700">Saved document</text>
+<path d="M365 457 L835 457" fill="none" stroke="#79469E" stroke-width="2.2" stroke-dasharray="none"/>
+<path d="M835 457 l-11 -5 l0 10 Z" fill="#79469E"/>
+<text x="600.0" y="447" text-anchor="middle" font-size="18" fill="#79469E" font-weight="700">Publish ticket/created</text>
+<path d="M835 517 L365 517" fill="none" stroke="#79469E" stroke-width="2.2" stroke-dasharray="7 6"/>
+<path d="M365 517 l11 5 l0 -10 Z" fill="#79469E"/>
+<text x="600.0" y="507" text-anchor="middle" font-size="18" fill="#79469E" font-weight="700">Send succeeds</text>
+<path d="M365 577 L130 577" fill="none" stroke="#255AB1" stroke-width="2.2" stroke-dasharray="7 6"/>
+<path d="M130 577 l11 5 l0 -10 Z" fill="#255AB1"/>
+<text x="247.5" y="567" text-anchor="middle" font-size="18" fill="#255AB1" font-weight="700">201 + ticket</text>
+<path d="M835 637 L1070 637" fill="none" stroke="#79469E" stroke-width="2.2" stroke-dasharray="none"/>
+<path d="M1070 637 l-11 -5 l0 10 Z" fill="#79469E"/>
+<text x="952.5" y="627" text-anchor="middle" font-size="18" fill="#79469E" font-weight="700">Invoke handler</text>
+<path d="M1070 697 L600 697" fill="none" stroke="#007467" stroke-width="2.2" stroke-dasharray="none"/>
+<path d="M600 697 l11 5 l0 -10 Z" fill="#007467"/>
+<text x="835.0" y="687" text-anchor="middle" font-size="18" fill="#007467" font-weight="700">Read ticket by ID</text>
+<text x="397" y="289" text-anchor="start" font-size="17" fill="#304B61" font-weight="400">Verify JWT and check title and description</text>
+<text x="630" y="583" text-anchor="start" font-size="17" fill="#304B61" font-weight="400">Invocation may race the HTTP response.</text>
+<rect x="38" y="745" width="1124" height="52" rx="8" fill="#FFF0DF" stroke="none"/>
+<text x="600" y="778" text-anchor="middle" font-size="18" fill="#A44917" font-weight="700">If publishing fails, Express returns 500. The insert remains in MongoDB, so a repeat request can create a duplicate.</text>
+</svg>

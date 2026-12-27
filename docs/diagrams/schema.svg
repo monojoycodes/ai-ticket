@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 810" width="1200" height="810" font-family="Arial, sans-serif" role="img">
+  <title>Two references connect tickets to users</title>
+  <desc>Each ticket created by the API has one creator and at most one assignee. A user can hold either role on many tickets.</desc>
+  <rect x="0" y="0" width="1200" height="810" rx="0" fill="#FAFCFE" stroke="none" />
+  <rect x="0" y="0" width="1200" height="108" rx="0" fill="#142C43" stroke="none" />
+  <text x="38" y="36" text-anchor="start" font-size="16" fill="#82E4CE" font-weight="700">AI TICKET    /    01    /    HIGH-LEVEL DESIGN</text>
+  <text x="38" y="80" text-anchor="start" font-size="32" fill="white" font-weight="700">AI TICKET    /    04    /    DATA MODEL</text>
+  <text x="38" y="147" text-anchor="start" font-size="20" fill="#304B61" font-weight="400">Two references connect tickets to users</text>
+  <rect x="350" y="181" width="500" height="396" rx="18" fill="white" stroke="#B7C8D6">Each ticket created by the API has one creator and at most one assignee. A user can hold either role on many tickets.</rect>
+  <rect x="38" y="182" width="412" height="311" rx="10" fill="#E1F6F0" stroke="#007467" />
+  <text x="56" y="220" text-anchor="start" font-size="24" font-weight="700" fill="#007467">User</text>
+  <text x="56" y="266" text-anchor="start" font-size="17" font-weight="700" fill="#007467">_id</text>
+  <text x="191" y="266" text-anchor="start" font-size="17" font-weight="400" fill="#142C43">ObjectId</text>
+  <text x="56" y="308" text-anchor="start" font-size="17" font-weight="700" fill="#007467">email</text>
+  <text x="191" y="308" text-anchor="start" font-size="17" font-weight="400" fill="#142C43">String • unique, required</text>
+  <text x="56" y="350" text-anchor="start" font-size="17" font-weight="700" fill="#007467">password</text>
+  <text x="191" y="350" text-anchor="start" font-size="17" font-weight="400" fill="#142C43">String • required, hash</text>
+  <text x="56" y="392" text-anchor="start" font-size="17" font-weight="700" fill="#007467">role</text>
+  <text x="191" y="392" text-anchor="start" font-size="17" font-weight="400" fill="#142C43">String • default user</text>
+  <text x="56" y="434" text-anchor="start" font-size="17" font-weight="700" fill="#007467">skills</text>
+  <text x="191" y="434" text-anchor="start" font-size="17" font-weight="400" fill="#142C43">String[]</text>
+  <text x="56" y="476" text-anchor="start" font-size="17" font-weight="700" fill="#007467">createdAt</text>
+  <text x="191" y="476" text-anchor="start" font-size="17" font-weight="400" fill="#142C43">Date • now</text>
+  <rect x="700" y="182" width="462" height="521" rx="10" fill="#EAF1FF" stroke="#255AB1" />
+  <text x="718" y="220" text-anchor="start" font-size="24" font-weight="700" fill="#255AB1">Ticket</text>
+  <text x="718" y="266" text-anchor="start" font-size="17" font-weight="700" fill="#255AB1">_id</text>
+  <text x="853" y="266" text-anchor="start" font-size="17" font-weight="400" fill="#142C43">ObjectId</text>
+  <text x="718" y="308" text-anchor="start" font-size="17" font-weight="700" fill="#255AB1">title</text>
+  <text x="853" y="308" text-anchor="start" font-size="17" font-weight="400" fill="#142C43">String</text>
+  <text x="718" y="350" text-anchor="start" font-size="17" font-weight="700" fill="#255AB1">description</text>
+  <text x="853" y="350" text-anchor="start" font-size="17" font-weight="400" fill="#142C43">String</text>
+  <text x="718" y="392" text-anchor="start" font-size="17" font-weight="700" fill="#255AB1">createdBy</text>
+  <text x="853" y="392" text-anchor="start" font-size="17" font-weight="400" fill="#142C43">ObjectId → User</text>
+  <text x="718" y="434" text-anchor="start" font-size="17" font-weight="700" fill="#255AB1">assignedTo</text>
+  <text x="853" y="434" text-anchor="start" font-size="17" font-weight="400" fill="#142C43">ObjectId → User • default null</text>
+  <text x="718" y="476" text-anchor="start" font-size="17" font-weight="700" fill="#255AB1">status</text>
+  <text x="853" y="476" text-anchor="start" font-size="17" font-weight="400" fill="#142C43">String • default TODO</text>
+  <text x="718" y="518" text-anchor="start" font-size="17" font-weight="700" fill="#255AB1">priority</text>
+  <text x="853" y="518" text-anchor="start" font-size="17" font-weight="400" fill="#142C43">String</text>
+  <text x="718" y="560" text-anchor="start" font-size="17" font-weight="700" fill="#255AB1">helpfulNotes</text>
+  <text x="853" y="560" text-anchor="start" font-size="17" font-weight="400" fill="#142C43">String</text>
+  <text x="718" y="602" text-anchor="start" font-size="17" font-weight="700" fill="#255AB1">relatedSkills</text>
+  <text x="853" y="602" text-anchor="start" font-size="17" font-weight="400" fill="#142C43">String[]</text>
+  <text x="718" y="644" text-anchor="start" font-size="17" font-weight="700" fill="#255AB1">deadline</text>
+  <text x="853" y="644" text-anchor="start" font-size="17" font-weight="400" fill="#142C43">Date</text>
+  <text x="718" y="686" text-anchor="start" font-size="17" font-weight="700" fill="#255AB1">createdAt</text>
+  <text x="853" y="686" text-anchor="start" font-size="17" font-weight="400" fill="#142C43">Date • now</text>
+  <path d="M700 386 H506 V254 H450" fill="none" stroke="#007467" stroke-width="2" />
+  <path d="M0 0 L-11 5 L-11 -5 Z" transform="translate(450 254) rotate(180)" fill="#007467" />
+  <path d="M700 428 H478 V270 H450" fill="none" stroke="#79469E" stroke-width="2" />
+  <path d="M0 0 L-11 5 L-11 -5 Z" transform="translate(450 270) rotate(180)" fill="#79469E" />
+  <text x="600" y="375" text-anchor="middle" font-size="17" font-weight="700" fill="#007467">Creator • 1</text>
+  <text x="592" y="455" text-anchor="middle" font-size="17" font-weight="700" fill="#79469E">Assignee • 0..1</text>
+  <rect x="38" y="530" width="412" height="90" rx="10" fill="#EDF2F6" stroke="#142C43" />
+  <text x="244" y="565" text-anchor="middle" font-size="20" font-weight="700" fill="#142C43">Account roles</text>
+  <text x="244" y="596" text-anchor="middle" font-size="18" font-weight="400" fill="#142C43">user   /   moderator   /   admin</text>
+  <text x="600" y="755" text-anchor="middle" font-size="18" font-weight="400" fill="#142C43">The controller supplies createdBy and checks title and description. The Ticket schema does not require these fields.</text>
+</svg>
